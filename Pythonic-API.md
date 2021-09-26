@@ -1,4 +1,5 @@
 
+## Overview
 The API module exposes a thin wrapper `SwAeController` over the original code to aid ease of use. It allows you to process your first images in about 10 lines of code.
 
 In its simplest form, you need to specify the model to load and the path's to the two images you want to mix. Calling the `compute()` function returns a tensor with the output image. In the example below, we have also used a Util function to convert that tensor to a PIL image
@@ -54,6 +55,7 @@ Args:
 
 
 
+
 ```py
 SwAeController.mix_style(style_path: str, alpha: float) -> None:
 ```
@@ -63,6 +65,33 @@ Args:
 - `style_path` (str): Path to the image whose style you want to mix
 - `alpha` (float): Value of mix factor. 0 would remove this image from the mix, 1 implies using NONE of the original styles
 
+
+
+
+```py
+SwAeController.compute(self) -> torch.Tensor:
+```
+
+Computes the output of the operations performed by the mix_style and gives the output image.
+Returns:
+- torch.Tensor: output tensor with the shape Tensor with shape (1, 3, `h`, `w`) where `h` and `w` are height and width.
+
+
+***
+
+
+
+> Other functions were not documented as they are intended for internal use. You can learn more about them from their docstrings.
+
+## Misc
+
+All functions in this class are wrapped by the `timing` wrapper which can help in debugging output. It prints time taken by a function to run, the arguments passed to it, other function calls made, and if any errors were encountered. 
+
+By default debugging is turned off but you can enable it with the following code
+```py
+from api.util import UtitlState
+UtitlState.debug(True)
+```
 
 
 
