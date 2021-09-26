@@ -3,5 +3,5 @@ Welcome to the swapping-autoencoder wiki! Here we talk about all the things we d
 
 ## Index
   - [Pythonic API](https://github.com/saxenabhishek/swapping-autoencoder-pytorch/wiki/Pythonic-API)
-  - [CLI interface]()
+  - [CLI interface](https://github.com/saxenabhishek/swapping-autoencoder-pytorch/wiki/CLI-interface)
   - [Streamlit interface]()
